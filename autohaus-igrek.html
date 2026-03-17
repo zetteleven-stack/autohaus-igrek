@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autohaus Igrek – Ihr Automobilpartner in Paderborn-Schloß Neuhaus</title>
+<meta name="description" content="Autohaus Igrek in Paderborn-Schloß Neuhaus. Neuwagen, Gebrauchtwagen, Leasingservice und Werkstatt. 97% Kundenzufriedenheit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy:     #0d1b2a;
+  --navy2:    #162536;
+  --steel:    #2e4057;
+  --gold:     #b8965a;
+  --gold2:    #d4b07a;
+  --offwhite: #f7f5f1;
+  --lightbg:  #eeebe5;
+  --white:    #ffffff;
+  --text:     #1c1c1c;
+  --muted:    #6b7280;
+  --border:   #e0dbd3;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--offwhite); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; }
+button { cursor: pointer; font-family: 'Outfit', sans-serif; }
+
+/* ===== COOKIE BANNER ===== */
+#cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
+  background: var(--navy); border-top: 2px solid var(--gold);
+  padding: 22px 6vw; display: flex; align-items: center;
+  justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  box-shadow: 0 -4px 32px rgba(0,0,0,0.25);
+  animation: slideUp .45s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+#cookie-banner p { font-size: 13px; color: rgba(255,255,255,0.68); max-width: 680px; line-height: 1.7; }
+#cookie-banner p a { color: var(--gold2); text-decoration: underline; }
+.ck-btns { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
+.ck-accept { background: var(--gold); color: var(--navy); padding: 10px 26px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; border: none; transition: background .2s; }
+.ck-accept:hover { background: var(--gold2); }
+.ck-decline { background: transparent; color: rgba(255,255,255,0.55); padding: 10px 18px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; border: 1px solid rgba(255,255,255,0.18); transition: all .2s; }
+.ck-decline:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+.ck-settings { background: transparent; color: rgba(255,255,255,0.4); padding: 10px 14px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 400; border: none; transition: color .2s; text-decoration: underline; }
+.ck-settings:hover { color: var(--gold2); }
+
+/* ===== COOKIE MODAL ===== */
+#ck-modal { display: none; position: fixed; inset: 0; z-index: 9500; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 20px; }
+#ck-modal.open { display: flex; }
+.ck-modal-box { background: #fff; max-width: 500px; width: 100%; border-top: 3px solid var(--gold); }
+.ck-modal-head { padding: 28px 32px 0; }
+.ck-modal-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--navy); margin-bottom: 6px; font-weight: 600; }
+.ck-modal-head p { font-size: 13px; color: var(--muted); line-height: 1.6; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.ck-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; border-bottom: 1px solid var(--border); }
+.ck-row-label span { font-size: 13px; font-weight: 600; color: var(--navy); display: block; }
+.ck-row-label small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.toggle { position: relative; width: 42px; height: 22px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.tog { position: absolute; inset: 0; background: #d1d5db; border-radius: 22px; transition: .25s; cursor: pointer; }
+.tog::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .25s; }
+input:checked + .tog { background: var(--navy); }
+input:checked + .tog::before { transform: translateX(20px); }
+.ck-modal-foot { padding: 20px 32px; }
+.ck-save { width: 100%; background: var(--navy); color: #fff; padding: 12px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; border: none; transition: background .2s; }
+.ck-save:hover { background: var(--steel); }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 70px; padding: 0 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo-mark { width: 40px; height: 40px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-mark svg { width: 22px; height: 22px; fill: var(--gold); }
+.logo-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: .5px; line-height: 1.15; }
+.logo-name small { display: block; font-family: 'Outfit', sans-serif; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a { color: var(--muted); font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 500; transition: color .2s; position: relative; padding-bottom: 2px; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .2s; transform-origin: left; }
+.nav-links a:hover { color: var(--navy); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-end { display: flex; align-items: center; gap: 20px; }
+.nav-tel { font-size: 13px; font-weight: 500; color: var(--navy); letter-spacing: .3px; }
+.nav-tel a:hover { color: var(--gold); }
+.nav-btn { background: var(--navy); color: #fff; padding: 9px 20px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; border: none; transition: background .2s; }
+.nav-btn:hover { background: var(--steel); }
+.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.burger span { display: block; width: 22px; height: 1.5px; background: var(--navy); }
+#mob-nav { display: none; position: fixed; top: 70px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); z-index: 490; padding: 16px 6vw 20px; }
+#mob-nav.open { display: block; }
+#mob-nav ul { list-style: none; }
+#mob-nav li { border-bottom: 1px solid var(--border); }
+#mob-nav a { display: block; padding: 13px 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); font-weight: 500; }
+#mob-nav .mob-tel { margin-top: 14px; font-size: 14px; color: var(--navy); font-weight: 500; }
+#mob-nav .mob-tel a { color: var(--gold); font-weight: 600; }
+
+/* ===== HERO ===== */
+.hero { margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
+.hero-text { background: var(--navy); display: flex; flex-direction: column; justify-content: center; padding: 64px 6vw 64px 7vw; position: relative; z-index: 2; }
+.hero-text::after { content: ''; position: absolute; right: -48px; top: 0; bottom: 0; width: 96px; background: var(--navy); clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 1; }
+.eyebrow { font-size: 10.5px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--gold); }
+.hero-text h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 4.8vw, 78px); font-weight: 600; color: #fff; line-height: 1.05; margin-bottom: 22px; }
+.hero-text h1 em { color: var(--gold2); font-style: normal; }
+.hero-text p { font-size: 15px; color: rgba(255,255,255,0.48); line-height: 1.85; margin-bottom: 40px; max-width: 360px; font-weight: 300; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { background: var(--gold); color: var(--navy); padding: 13px 30px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; border: none; transition: background .2s; }
+.btn-primary:hover { background: var(--gold2); }
+.btn-secondary { background: transparent; color: rgba(255,255,255,0.65); padding: 13px 26px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; border: 1px solid rgba(255,255,255,0.2); transition: all .2s; }
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+.hero-visual { position: relative; overflow: hidden; min-height: 400px; }
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.hero-stamp { position: absolute; bottom: 28px; right: 28px; background: var(--gold); padding: 16px 20px; text-align: center; }
+.hero-stamp strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1; }
+.hero-stamp span { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); opacity: .65; font-weight: 600; }
+
+/* ===== KENNZAHLEN ===== */
+.kennzahlen { background: var(--navy2); display: grid; grid-template-columns: repeat(4,1fr); }
+.kz { padding: 26px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,0.05); }
+.kz:last-child { border: none; }
+.kz strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold2); margin-bottom: 5px; }
+.kz span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 500; }
+
+/* ===== SECTIONS ===== */
+.sec { padding: 90px 6vw; }
+.sec-white { background: var(--white); }
+.sec-light { background: var(--offwhite); }
+.label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.label::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--gold); }
+.sec h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.2vw, 50px); font-weight: 600; color: var(--navy); line-height: 1.12; margin-bottom: 10px; }
+.sec-sub { font-size: 15px; color: var(--muted); line-height: 1.75; max-width: 460px; font-weight: 300; margin-bottom: 0; }
+
+/* ===== LEISTUNGEN ===== */
+.leist-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; margin-top: 48px; background: var(--border); }
+.leist-item { background: var(--white); padding: 38px 30px; position: relative; transition: background .3s; overflow: hidden; }
+.leist-item:hover { background: var(--navy); }
+.leist-item:hover h3 { color: #fff; }
+.leist-item:hover .leist-desc { color: rgba(255,255,255,0.45); }
+.leist-item:hover .leist-num { color: rgba(184,150,90,0.12); }
+.leist-item:hover .leist-bar { background: var(--gold); }
+.leist-num { position: absolute; top: 14px; right: 18px; font-family: 'Cormorant Garamond', serif; font-size: 52px; color: var(--lightbg); line-height: 1; pointer-events: none; transition: color .3s; }
+.leist-bar { width: 28px; height: 2px; background: var(--gold); margin-bottom: 22px; transition: background .3s; }
+.leist-item h3 { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 10px; transition: color .3s; }
+.leist-desc { font-size: 13px; color: var(--muted); line-height: 1.65; transition: color .3s; }
+
+/* ===== FAHRZEUGE ===== */
+.fahr-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 48px; }
+.fahr-card { background: var(--white); border: 1px solid var(--border); overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.fahr-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.09); }
+.fahr-photo { height: 215px; overflow: hidden; position: relative; }
+.fahr-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.fahr-card:hover .fahr-photo img { transform: scale(1.06); }
+.fahr-badge { position: absolute; top: 0; left: 0; background: var(--navy); color: var(--gold); font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; padding: 6px 13px; }
+.fahr-body { padding: 20px 22px 22px; }
+.fahr-brand { font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; font-weight: 600; }
+.fahr-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; color: var(--navy); margin-bottom: 8px; font-weight: 600; line-height: 1.2; }
+.fahr-specs { display: flex; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; }
+.fahr-specs span { display: flex; align-items: center; gap: 5px; }
+.fahr-specs span::before { content: ''; display: inline-block; width: 3px; height: 3px; background: var(--gold); border-radius: 50%; }
+.fahr-specs span:first-child::before { display: none; }
+.fahr-price { font-family: 'Cormorant Garamond', serif; font-size: 23px; color: var(--navy); font-weight: 700; }
+.fahr-sep { width: 100%; height: 1px; background: var(--border); margin: 13px 0; }
+.fahr-link { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; background: none; border: none; transition: color .2s; padding: 0; }
+.fahr-link:hover { color: var(--navy); }
+.fahr-cta { text-align: center; margin-top: 36px; }
+.btn-outline { background: transparent; color: var(--navy); padding: 13px 30px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; border: 1px solid var(--border); transition: all .2s; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ===== GALERIE ===== */
+.gal-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 255px 255px; gap: 3px; margin-top: 48px; }
+.gal-cell { overflow: hidden; position: relative; }
+.gal-cell:first-child { grid-row: span 2; }
+.gal-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.gal-cell:hover img { transform: scale(1.06); }
+.gal-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,27,42,.45), transparent); opacity: 0; transition: opacity .3s; }
+.gal-cell:hover .gal-veil { opacity: 1; }
+
+/* ===== ÜBER UNS ===== */
+.ueber-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; margin-top: 52px; }
+.ueber-img { position: relative; height: 500px; overflow: hidden; }
+.ueber-img img { width: 100%; height: 100%; object-fit: cover; }
+.ueber-stamp { position: absolute; bottom: 0; left: 0; background: var(--gold); padding: 20px 24px; }
+.ueber-stamp strong { font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--navy); display: block; line-height: 1; }
+.ueber-stamp span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); opacity: .62; font-weight: 600; }
+.ueber-text p { font-size: 15px; color: var(--muted); line-height: 1.82; font-weight: 300; margin-bottom: 36px; }
+.punkt-list { display: flex; flex-direction: column; gap: 18px; }
+.punkt { display: flex; gap: 16px; align-items: flex-start; }
+.punkt-mark { width: 1px; height: 40px; background: var(--gold); flex-shrink: 0; margin-top: 4px; }
+.punkt h4 { font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.punkt p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ===== KONTAKT ===== */
+.kontakt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 48px; border: 1px solid var(--border); }
+.k-info { background: var(--navy); padding: 52px 48px; }
+.k-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #fff; margin-bottom: 6px; font-weight: 600; }
+.k-info .k-sub { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 36px; letter-spacing: .5px; }
+.k-row { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 24px; }
+.k-row:last-of-type { border: none; padding-bottom: 0; margin-bottom: 0; }
+.k-label { font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; display: block; }
+.k-value { font-size: 13.5px; color: rgba(255,255,255,0.62); line-height: 1.7; }
+.k-value a { color: rgba(255,255,255,0.62); transition: color .2s; }
+.k-value a:hover { color: var(--gold2); }
+.k-map { background: var(--white); display: flex; flex-direction: column; }
+.k-map-label { padding: 28px 40px 14px; font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+.k-map iframe { flex: 1; min-height: 340px; border: none; display: block; width: 100%; filter: grayscale(15%); }
+
+/* ===== DATENSCHUTZ / IMPRESSUM ===== */
+.legal-section { padding: 56px 6vw; background: var(--navy); }
+.legal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.07); }
+.legal-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold2); margin-bottom: 14px; font-weight: 600; }
+.legal-block p { font-size: 12.5px; color: rgba(255,255,255,0.35); line-height: 1.85; }
+.legal-block a { color: rgba(255,255,255,0.45); text-decoration: underline; transition: color .2s; }
+.legal-block a:hover { color: var(--gold2); }
+.legal-block ul { list-style: none; margin-top: 8px; }
+.legal-block ul li { font-size: 12.5px; color: rgba(255,255,255,0.35); line-height: 1.85; padding-left: 10px; position: relative; }
+.legal-block ul li::before { content: '–'; position: absolute; left: 0; color: var(--gold); opacity: .5; }
+
+/* ===== FOOTER ===== */
+footer { background: #0a151f; padding: 52px 6vw 28px; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 24px; }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold2); letter-spacing: .5px; margin-bottom: 10px; }
+.footer-desc { font-size: 12.5px; color: rgba(255,255,255,0.3); line-height: 1.8; }
+footer h5 { font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.32); margin-bottom: 14px; font-weight: 600; }
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 8px; }
+footer ul a { font-size: 12.5px; color: rgba(255,255,255,0.38); transition: color .2s; }
+footer ul a:hover { color: var(--gold2); }
+.f-ci { font-size: 12.5px; color: rgba(255,255,255,0.38); margin-bottom: 7px; line-height: 1.5; }
+.f-ci a { color: rgba(255,255,255,0.38); transition: color .2s; }
+.f-ci a:hover { color: var(--gold2); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 11.5px; color: rgba(255,255,255,0.18); }
+.footer-legal-links { display: flex; gap: 18px; }
+.footer-legal-links a { font-size: 11.5px; color: rgba(255,255,255,0.25); transition: color .2s; }
+.footer-legal-links a:hover { color: var(--gold2); }
+.btn-top { width: 38px; height: 38px; border: 1px solid rgba(184,150,90,0.25); background: none; color: var(--gold); font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+.btn-top:hover { background: var(--gold); color: var(--navy); }
+
+/* ===== BACK TO TOP ===== */
+#btt { position: fixed; bottom: 80px; right: 22px; z-index: 400; width: 40px; height: 40px; background: var(--navy); border: 1px solid rgba(184,150,90,0.3); color: var(--gold); font-size: 16px; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s, background .2s; }
+#btt.show { opacity: 1; pointer-events: auto; }
+#btt:hover { background: var(--gold); color: var(--navy); }
+
+/* ===== SVG ICONS ===== */
+.ico { display: inline-block; vertical-align: middle; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .leist-grid { grid-template-columns: repeat(2,1fr); }
+  .fahr-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .legal-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-text::after { display: none; }
+  .hero-visual { height: 300px; }
+  .ueber-grid { grid-template-columns: 1fr; }
+  .kontakt-grid { grid-template-columns: 1fr; }
+  .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gal-cell:first-child { grid-row: span 1; height: 220px; }
+  .gal-cell { height: 180px; }
+  .nav-links, .nav-end { display: none; }
+  .burger { display: flex; }
+  .kennzahlen { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 580px) {
+  .leist-grid { grid-template-columns: 1fr; }
+  .fahr-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .gal-grid { grid-template-columns: 1fr; }
+  .gal-cell { height: 200px; }
+  .gal-cell:first-child { height: 200px; }
+  .sec { padding: 60px 5vw; }
+  .k-info { padding: 36px 28px; }
+  .legal-section { padding: 40px 5vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== COOKIE BANNER ===== -->
+<div id="cookie-banner">
+  <p>
+    Diese Website verwendet Cookies. Technisch notwendige Cookies sind stets aktiv und gewährleisten die Grundfunktionen der Website.
+    Weitere Informationen entnehmen Sie bitte unserer
+    <a href="#datenschutz">Datenschutzerklärung</a>.
+    Ihre Einstellungen können Sie jederzeit anpassen.
+  </p>
+  <div class="ck-btns">
+    <button class="ck-settings" onclick="openCkModal()">Einstellungen</button>
+    <button class="ck-decline" onclick="closeBanner('necessary')">Nur notwendige</button>
+    <button class="ck-accept" onclick="closeBanner('all')">Alle akzeptieren</button>
+  </div>
+</div>
+
+<!-- ===== COOKIE MODAL ===== -->
+<div id="ck-modal">
+  <div class="ck-modal-box">
+    <div class="ck-modal-head">
+      <h3>Cookie-Einstellungen</h3>
+      <p>Wählen Sie, welche Cookies Sie zulassen möchten. Notwendige Cookies sind immer aktiv.</p>
+    </div>
+    <div class="ck-row">
+      <div class="ck-row-label"><span>Notwendige Cookies</span><small>Technisch erforderlich – immer aktiv</small></div>
+      <label class="toggle"><input type="checkbox" checked disabled><span class="tog"></span></label>
+    </div>
+    <div class="ck-row">
+      <div class="ck-row-label"><span>Analyse-Cookies</span><small>Anonyme Nutzungsstatistiken</small></div>
+      <label class="toggle"><input type="checkbox" id="ck-ana"><span class="tog"></span></label>
+    </div>
+    <div class="ck-row">
+      <div class="ck-row-label"><span>Marketing-Cookies</span><small>Personalisierte Inhalte</small></div>
+      <label class="toggle"><input type="checkbox" id="ck-mkt"><span class="tog"></span></label>
+    </div>
+    <div class="ck-row">
+      <div class="ck-row-label"><span>Karten-Cookies</span><small>Google Maps Einbettung</small></div>
+      <label class="toggle"><input type="checkbox" id="ck-map" checked><span class="tog"></span></label>
+    </div>
+    <div class="ck-modal-foot">
+      <button class="ck-save" onclick="saveModal()">Einstellungen speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-mark">
+      <!-- Car SVG icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 11L6.5 6.5H17.5L19 11M17 16a1 1 0 01-1-1 1 1 0 011-1 1 1 0 011 1 1 1 0 01-1 1M7 16a1 1 0 01-1-1 1 1 0 011-1 1 1 0 011 1 1 1 0 01-1 1M18.92 6c-.2-.58-.76-1-1.42-1H6.5c-.66 0-1.22.42-1.42 1L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.08-6z"/>
+      </svg>
+    </div>
+    <div class="logo-name">Autohaus Igrek<small>Schloß Neuhaus · Paderborn</small></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#fahrzeuge">Fahrzeuge</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-end">
+    <div class="nav-tel"><a href="tel:052549309900">05254 – 930 990</a></div>
+    <button class="nav-btn" onclick="goTo('kontakt')">Kontakt</button>
+  </div>
+  <button class="burger" onclick="toggleNav()" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mob-nav">
+  <ul>
+    <li><a href="#leistungen" onclick="toggleNav()">Leistungen</a></li>
+    <li><a href="#fahrzeuge" onclick="toggleNav()">Fahrzeuge</a></li>
+    <li><a href="#galerie" onclick="toggleNav()">Galerie</a></li>
+    <li><a href="#ueber-uns" onclick="toggleNav()">Über uns</a></li>
+    <li><a href="#kontakt" onclick="toggleNav()">Kontakt</a></li>
+  </ul>
+  <div class="mob-tel">Tel: <a href="tel:052549309900">05254 – 930 990</a></div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="start">
+  <div class="hero-text">
+    <div class="eyebrow">Autohaus Igrek &middot; PB-Schloß Neuhaus</div>
+    <h1>Ihr <em>Traumwagen</em><br>wartet auf Sie.</h1>
+    <p>Neuwagen, Gebrauchtwagen, Leasingservice und Werkstatt &ndash; persönlich, kompetent und zuverlässig in der Region Paderborn.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('fahrzeuge')">Fahrzeuge entdecken</button>
+      <button class="btn-secondary" onclick="goTo('kontakt')">Kontakt aufnehmen</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1400&q=85&auto=format" alt="Fahrzeug – Autohaus Igrek Paderborn" loading="eager">
+    <div class="hero-stamp"><strong>97%</strong><span>Kundenzufriedenheit</span></div>
+  </div>
+</section>
+
+<!-- ===== KENNZAHLEN ===== -->
+<div class="kennzahlen">
+  <div class="kz"><strong>97 %</strong><span>Kundenzufriedenheit</span></div>
+  <div class="kz"><strong>4</strong><span>Kernleistungen</span></div>
+  <div class="kz"><strong>Mo – Sa</strong><span>Erreichbar</span></div>
+  <div class="kz"><strong>Paderborn</strong><span>Schloß Neuhaus</span></div>
+</div>
+
+<!-- ===== LEISTUNGEN ===== -->
+<section class="sec sec-white" id="leistungen">
+  <div class="label">Was wir bieten</div>
+  <h2>Rundum-Service<br>aus einer Hand</h2>
+  <p class="sec-sub" style="margin-top:10px">Von der ersten Beratung bis zur regelmäßigen Wartung &ndash; alles bei Autohaus Igrek.</p>
+  <div class="leist-grid">
+    <div class="leist-item">
+      <span class="leist-num">01</span>
+      <div class="leist-bar"></div>
+      <h3>Neuwagen</h3>
+      <p class="leist-desc">Aktuelle Modelle führender Hersteller mit umfassender, persönlicher Beratung und fairen Konditionen.</p>
+    </div>
+    <div class="leist-item">
+      <span class="leist-num">02</span>
+      <div class="leist-bar"></div>
+      <h3>Gebrauchtwagen</h3>
+      <p class="leist-desc">Sorgfältig geprüfte Fahrzeuge mit transparenter Fahrzeuggeschichte und ehrlicher Beratung.</p>
+    </div>
+    <div class="leist-item">
+      <span class="leist-num">03</span>
+      <div class="leist-bar"></div>
+      <h3>Leasingservice</h3>
+      <p class="leist-desc">Maßgeschneiderte Leasinglösungen für Privat- und Geschäftskunden &ndash; flexibel und bedarfsgerecht.</p>
+    </div>
+    <div class="leist-item">
+      <span class="leist-num">04</span>
+      <div class="leist-bar"></div>
+      <h3>Werkstatt</h3>
+      <p class="leist-desc">Professionelle Wartung, Inspektion und Reparatur durch erfahrene Kfz-Fachleute mit modernem Equipment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAHRZEUGE ===== -->
+<section class="sec sec-light" id="fahrzeuge">
+  <div class="label">Aktuelle Angebote</div>
+  <h2>Ausgewählte<br>Fahrzeuge</h2>
+  <p class="sec-sub" style="margin-top:10px">Entdecken Sie unsere aktuellen Angebote. Alle Fahrzeuge werden sorgfältig geprüft.</p>
+  <div class="fahr-grid">
+    <div class="fahr-card">
+      <div class="fahr-photo">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80&auto=format" alt="BMW 3er Touring" loading="lazy">
+        <div class="fahr-badge">Neuwagen</div>
+      </div>
+      <div class="fahr-body">
+        <div class="fahr-brand">BMW</div>
+        <h3>3er Touring M Sport</h3>
+        <div class="fahr-specs"><span>2024</span><span>Automatik</span><span>Benzin</span></div>
+        <div class="fahr-price">ab 54.900 &euro;</div>
+        <div class="fahr-sep"></div>
+        <button class="fahr-link" onclick="goTo('kontakt')">Details anfragen</button>
+      </div>
+    </div>
+    <div class="fahr-card">
+      <div class="fahr-photo">
+        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80&auto=format" alt="Mercedes GLC" loading="lazy">
+        <div class="fahr-badge" style="background:var(--steel)">Gebrauchtwagen</div>
+      </div>
+      <div class="fahr-body">
+        <div class="fahr-brand">Mercedes-Benz</div>
+        <h3>GLC 300 AMG Line</h3>
+        <div class="fahr-specs"><span>2022</span><span>18.400 km</span><span>Diesel</span></div>
+        <div class="fahr-price">47.500 &euro;</div>
+        <div class="fahr-sep"></div>
+        <button class="fahr-link" onclick="goTo('kontakt')">Details anfragen</button>
+      </div>
+    </div>
+    <div class="fahr-card">
+      <div class="fahr-photo">
+        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80&auto=format" alt="Audi A6 Avant" loading="lazy">
+        <div class="fahr-badge" style="background:var(--gold);color:var(--navy)">Vorführwagen</div>
+      </div>
+      <div class="fahr-body">
+        <div class="fahr-brand">Audi</div>
+        <h3>A6 Avant S-Line</h3>
+        <div class="fahr-specs"><span>2023</span><span>6.800 km</span><span>Diesel</span></div>
+        <div class="fahr-price">ab 62.900 &euro;</div>
+        <div class="fahr-sep"></div>
+        <button class="fahr-link" onclick="goTo('kontakt')">Details anfragen</button>
+      </div>
+    </div>
+  </div>
+  <div class="fahr-cta">
+    <button class="btn-outline" onclick="goTo('kontakt')">Weitere Fahrzeuge auf Anfrage</button>
+  </div>
+</section>
+
+<!-- ===== GALERIE ===== -->
+<section class="sec sec-white" id="galerie">
+  <div class="label">Eindrücke</div>
+  <h2>Unser Autohaus<br>in Bildern</h2>
+  <div class="gal-grid">
+    <div class="gal-cell">
+      <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80&auto=format" alt="Fahrzeug Außenansicht" loading="lazy">
+      <div class="gal-veil"></div>
+    </div>
+    <div class="gal-cell">
+      <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&q=80&auto=format" alt="Fahrzeuginnenraum" loading="lazy">
+      <div class="gal-veil"></div>
+    </div>
+    <div class="gal-cell">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80&auto=format" alt="Fahrzeug Seitenansicht" loading="lazy">
+      <div class="gal-veil"></div>
+    </div>
+    <div class="gal-cell">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80&auto=format" alt="Fahrzeug Frontansicht" loading="lazy">
+      <div class="gal-veil"></div>
+    </div>
+    <div class="gal-cell">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80&auto=format" alt="Fahrzeug Detail" loading="lazy">
+      <div class="gal-veil"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÜBER UNS ===== -->
+<section class="sec sec-light" id="ueber-uns">
+  <div class="ueber-grid">
+    <div class="ueber-img">
+      <img src="https://images.unsplash.com/photo-1562426509-5044a121aa49?w=800&q=80&auto=format" alt="Autohaus Igrek – Beratung" loading="lazy">
+      <div class="ueber-stamp"><strong>97 %</strong><span>Empfehlen uns weiter</span></div>
+    </div>
+    <div>
+      <div class="label">Warum Autohaus Igrek</div>
+      <h2>Kompetenz, die<br>überzeugt</h2>
+      <p class="ueber-text" style="font-size:15px;color:var(--muted);line-height:1.82;font-weight:300;margin-top:14px;margin-bottom:34px">97 % unserer Kunden loben unseren Service und unsere Kompetenz. Wir sind überzeugt: Vertrauen entsteht durch Ehrlichkeit, Fachwissen und persönlichen Einsatz.</p>
+      <div class="punkt-list">
+        <div class="punkt">
+          <div class="punkt-mark"></div>
+          <div><h4>Persönliche Beratung vor Ort</h4><p>Kein Callcenter &ndash; bei uns sprechen Sie direkt mit dem Fachmann in Schloß Neuhaus.</p></div>
+        </div>
+        <div class="punkt">
+          <div class="punkt-mark"></div>
+          <div><h4>Faire Preise &amp; volle Transparenz</h4><p>Keine versteckten Kosten &ndash; wir beraten ehrlich und nachvollziehbar.</p></div>
+        </div>
+        <div class="punkt">
+          <div class="punkt-mark"></div>
+          <div><h4>Zertifizierter Werkstattservice</h4><p>Unsere Werkstatt arbeitet nach Herstellervorgaben mit professionellem Equipment.</p></div>
+        </div>
+        <div class="punkt">
+          <div class="punkt-mark"></div>
+          <div><h4>Alles aus einer Hand</h4><p>Kauf, Finanzierung, Wartung &ndash; vollständig bei Autohaus Igrek in Paderborn.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section class="sec sec-white" id="kontakt">
+  <div class="label">Sprechen Sie uns an</div>
+  <h2>Wir sind gern<br>für Sie da</h2>
+  <div class="kontakt-grid">
+    <div class="k-info">
+      <h3>Autohaus Igrek</h3>
+      <p class="k-sub">Marienloher Str. 18 &middot; 33104 Paderborn-Schloß Neuhaus</p>
+      <div class="k-row">
+        <div>
+          <span class="k-label">Anschrift</span>
+          <div class="k-value">Marienloher Str. 18<br>33104 PB-Schloß Neuhaus</div>
+        </div>
+      </div>
+      <div class="k-row">
+        <div>
+          <span class="k-label">Öffnungszeiten</span>
+          <div class="k-value">Montag &ndash; Freitag &nbsp;&nbsp;8:30 &ndash; 18:00 Uhr<br>Samstag &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9:00 &ndash; 13:00 Uhr</div>
+        </div>
+      </div>
+      <div class="k-row">
+        <div>
+          <span class="k-label">Telefon &amp; Fax</span>
+          <div class="k-value"><a href="tel:052549309900">05254 &ndash; 930 990</a><br>Fax: 05254 &ndash; 930 99 10</div>
+        </div>
+      </div>
+      <div class="k-row">
+        <div>
+          <span class="k-label">E-Mail</span>
+          <div class="k-value">
+            <a href="mailto:info@autohaus-igrek.de">info@autohaus-igrek.de</a><br>
+            <a href="mailto:werkstatt@autohaus-igrek.de">werkstatt@autohaus-igrek.de</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="k-map">
+      <div class="k-map-label">Standort auf der Karte</div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2471.3240654876396!2d8.766839!3d51.756031!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ba4f55f7e1e20b%3A0x1a2b3c4d5e6f7!2sMarienloher+Str.+18%2C+33104+Paderborn!5e0!3m2!1sde!2sde!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Autohaus Igrek – Standort Paderborn Schloß Neuhaus">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IMPRESSUM & DATENSCHUTZ ===== -->
+<div class="legal-section">
+  <div class="label" style="color:rgba(184,150,90,0.7)">Rechtliches</div>
+  <div class="legal-grid">
+    <div class="legal-block" id="impressum">
+      <h3>Impressum</h3>
+      <p>
+        <strong style="color:rgba(255,255,255,0.5)">Angaben gemäß § 5 TMG</strong><br><br>
+        Autohaus Igrek<br>
+        Marienloher Str. 18<br>
+        33104 Paderborn-Schloß Neuhaus<br><br>
+        Telefon: <a href="tel:052549309900">05254 &ndash; 930 990</a><br>
+        Fax: 05254 &ndash; 930 99 10<br>
+        E-Mail: <a href="mailto:info@autohaus-igrek.de">info@autohaus-igrek.de</a><br><br>
+        Inhaber: <em style="color:rgba(255,255,255,0.25)">[Bitte Inhabernamen eintragen]</em><br>
+        Zuständige Kfz-Innung: Kfz-Innung Paderborn<br><br>
+        <strong style="color:rgba(255,255,255,0.5)">Haftungshinweis</strong><br>
+        Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+      </p>
+    </div>
+    <div class="legal-block" id="datenschutz">
+      <h3>Datenschutzerklärung</h3>
+      <p>
+        <strong style="color:rgba(255,255,255,0.5)">Verantwortlicher (Art. 4 Nr. 7 DSGVO)</strong><br>
+        Autohaus Igrek, Marienloher Str. 18, 33104 Paderborn<br>
+        Kontakt: <a href="mailto:info@autohaus-igrek.de">info@autohaus-igrek.de</a><br><br>
+        <strong style="color:rgba(255,255,255,0.5)">Erhebung &amp; Verarbeitung</strong><br>
+        Beim Besuch dieser Website werden technisch notwendige Daten (IP-Adresse, Uhrzeit, Browsertyp) in Server-Logfiles gespeichert. Diese Daten werden nicht mit anderen Quellen zusammengeführt.<br><br>
+        <strong style="color:rgba(255,255,255,0.5)">Cookies</strong><br>
+        Diese Website verwendet Cookies. Technisch notwendige Cookies können nicht deaktiviert werden. Optionale Cookies (Analyse, Marketing) werden nur mit Ihrer Einwilligung gesetzt.<br><br>
+        <strong style="color:rgba(255,255,255,0.5)">Google Maps</strong><br>
+        Diese Website nutzt Google Maps (Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Durch die Nutzung von Google Maps können Daten an Google übermittelt werden. Weitere Infos: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a><br><br>
+        <strong style="color:rgba(255,255,255,0.5)">Ihre Rechte</strong><br>
+        Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch. Kontakt: <a href="mailto:info@autohaus-igrek.de">info@autohaus-igrek.de</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Autohaus Igrek</div>
+      <p class="footer-desc">Ihr kompetenter Automobil-Partner in Paderborn-Schloß Neuhaus. 97 % unserer Kunden loben unseren Service und unsere Kompetenz.</p>
+    </div>
+    <div>
+      <h5>Leistungen</h5>
+      <ul>
+        <li><a href="#leistungen">Neuwagen</a></li>
+        <li><a href="#leistungen">Gebrauchtwagen</a></li>
+        <li><a href="#leistungen">Leasingservice</a></li>
+        <li><a href="#leistungen">Werkstatt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Unternehmen</h5>
+      <ul>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#impressum">Impressum</a></li>
+        <li><a href="#datenschutz">Datenschutz</a></li>
+        <li><a href="#" onclick="openCkModal();return false;">Cookie-Einstellungen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Kontakt</h5>
+      <div class="f-ci">Marienloher Str. 18<br>33104 PB-Schloß Neuhaus</div>
+      <div class="f-ci"><a href="tel:052549309900">05254 &ndash; 930 990</a></div>
+      <div class="f-ci"><a href="mailto:info@autohaus-igrek.de">info@autohaus-igrek.de</a></div>
+      <div class="f-ci" style="color:rgba(255,255,255,0.18);font-size:12px;margin-top:6px">Mo &ndash; Fr 8:30 &ndash; 18:00 &nbsp;·&nbsp; Sa 9:00 &ndash; 13:00</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2025 Autohaus Igrek &middot; Alle Rechte vorbehalten</div>
+    <div class="footer-legal-links">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="#" onclick="openCkModal();return false;">Cookies</a>
+    </div>
+    <button class="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben">&#8593;</button>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben scrollen">&#8593;</button>
+
+<script>
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var h = a.getAttribute('href');
+      if (h === '#' || !h) return;
+      var t = document.querySelector(h);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  function closeBanner(t) {
+    document.getElementById('cookie-banner').style.display = 'none';
+    try { localStorage.setItem('ck', t); } catch(e) {}
+  }
+  function openCkModal() {
+    document.getElementById('ck-modal').classList.add('open');
+  }
+  function saveModal() {
+    var s = { ana: document.getElementById('ck-ana').checked, mkt: document.getElementById('ck-mkt').checked, map: document.getElementById('ck-map').checked };
+    try { localStorage.setItem('ck', JSON.stringify(s)); } catch(e) {}
+    document.getElementById('ck-modal').classList.remove('open');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+  document.getElementById('ck-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  window.addEventListener('DOMContentLoaded', function() {
+    try { if (localStorage.getItem('ck')) document.getElementById('cookie-banner').style.display = 'none'; } catch(e) {}
+  });
+  function toggleNav() { document.getElementById('mob-nav').classList.toggle('open'); }
+  window.addEventListener('scroll', function() {
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 380);
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+</script>
+</body>
+</html>
